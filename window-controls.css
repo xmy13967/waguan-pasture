@@ -1,0 +1,35 @@
+body:not(.desktop) #pasture.wc-ready { width: min(96vw, var(--wc-width)); }
+#pasture.wc-ready {
+  --land-h: calc(clamp(135px, 18vw, 191px) * var(--wc-scene));
+  --land-y: calc(-7px * var(--wc-scene));
+}
+.wc-ready .rabbit { width: calc(70px * var(--wc-scene)); height: calc(66px * var(--wc-scene)); }
+.wc-ready .rabbit.adult { width: calc(95px * var(--wc-scene)); height: calc(90px * var(--wc-scene)); }
+.wc-ready .bowl { width: calc(clamp(48px, 9vw, 87px) * var(--wc-scene)); height: calc(51px * var(--wc-scene)); }
+.wc-ready #facility-props img { width: calc(62px * var(--wc-scene)); height: calc(60px * var(--wc-scene)); }
+.wc-ready .decor-piece { width: calc(90px * var(--wc-scene)); height: calc(90px * var(--wc-scene)); }
+.wc-ready .stall { transform: scale(var(--wc-ui)); transform-origin: right bottom; }
+.wc-ready .pile .stack, .wc-ready .clean span { scale: var(--wc-scene); transform-origin: center bottom; }
+.wc-ready .settings, .wc-ready .guide, .wc-ready #adoption, .wc-ready .wc-panel { zoom: var(--wc-ui); }
+.wc-ready #adoption { max-width: var(--wc-panel-w); max-height: var(--wc-panel-h); }
+.wc-ready .settings, .wc-ready .guide {
+  bottom: var(--wc-menu-bottom);
+  max-height: var(--wc-menu-h);
+  max-width: var(--wc-panel-w);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.wc-panel {
+  position: absolute; z-index: 14; right: 2%; bottom: 5px;
+  width: min(220px, var(--wc-panel-w, 96%));
+  max-height: var(--wc-panel-h, 95%); overflow: auto;
+  display: grid; gap: 6px; padding: 11px 13px; font-size: 12px;
+}
+.wc-panel h2 { font-size: 17px; margin: 0 20px 1px 0; }
+.wc-row, .wc-width-label { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.settings .wc-row { font-size: 12px; padding: 4px 8px; }
+.wc-row select { color: inherit; background: var(--paper); border-radius: 3px; border: 1px solid var(--line); font: inherit; }
+.wc-width { display: grid; gap: 4px; min-width: 0; }
+.wc-width output { font-size: 11px; color: var(--subtle); }
+.wc-width input { margin: 0; display: block; width: 100%; accent-color: var(--green); }
+.wc-reset { justify-self: start; border-radius: 3px; padding: 3px 7px; background: #dfd9c8; font-size: 11px; }

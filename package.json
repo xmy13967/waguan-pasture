@@ -1,0 +1,10 @@
+{
+  "name": "animal-desktop-pasture",
+  "productName": "瓦罐兔场",
+  "version": "2.0.0",
+  "private": true,
+  "description": "莫兰迪色调的桌面动物牧场",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "37.10.3" }
+}

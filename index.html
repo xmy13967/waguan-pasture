@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>瓦罐兔场</title>
+  <link rel="icon" href="assets/tray.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="window-controls.css">
+  <link rel="stylesheet" href="worker-art.css">
+  <script defer src="balance.js"></script>
+  <script defer src="facilities.js"></script>
+  <script defer src="feeding.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="management.js"></script>
+  <script defer src="decor.js"></script>
+  <script defer src="ledger.js"></script>
+  <script defer src="worker-art.js"></script>
+  <script defer src="tutorial.js"></script>
+  <script defer src="pasture.js"></script>
+  <script defer src="window-controls.js"></script>
+</head>
+<body>
+  <main id="pasture" aria-label="瓦罐兔场">
+    <div class="ground" aria-hidden="true"></div>
+    <div id="facility-props" aria-hidden="true"></div>
+    <button id="placement" class="place-surface" aria-label="选择设施摆放位置" hidden></button>
+    <div id="herd"></div>
+    <div id="ground-food" aria-hidden="true"></div>
+    <button id="scatter-feed" class="place-surface" aria-label="在草地上投放饲料" hidden></button>
+    <button class="bowl" id="feed" title="喂一根胡萝卜" aria-label="喂一根胡萝卜" disabled>
+      <img src="assets/bowl.png" alt="" draggable="false">
+      <span class="object-label">喂胡萝卜</span>
+    </button>
+    <div id="collect" aria-label="地面金币"></div>
+    <div id="clean-piles" aria-label="牧场清扫"></div>
+    <section id="adoption" class="paper ledger" aria-label="牧场手账" hidden>
+      <nav aria-label="手账栏目" id="ledger-tabs">
+        <button data-tab="shop" aria-pressed="true">商店</button><button data-tab="animals">牧场</button><button data-tab="facilities">设施</button><button data-tab="decor">装饰</button><button data-tab="book">图鉴</button>
+      </nav>
+      <button id="close-card" class="close" title="合上手账" aria-label="合上手账">×</button>
+      <div id="ledger-content" tabindex="-1"></div>
+    </section>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <aside id="tutorial" class="paper" aria-label="初次游玩提示" hidden>
+      <p id="tutorial-text" aria-live="polite"></p>
+      <div><button id="tutorial-skip">跳过</button><button id="tutorial-next">继续</button></div>
+    </aside>
+    <footer class="stall" aria-label="陶艺工作台">
+      <button id="handle" title="瓦罐兔场 · 按住台沿拖动" aria-label="牧场菜单，按住台沿可拖动"></button>
+      <div class="stall-controls">
+        <span class="wallet" title="钱包"><i class="coin" aria-hidden="true"></i><b id="wallet">0</b></span>
+        <button id="open-card" class="shop-key" title="打开牧场手账" aria-label="打开牧场手账" aria-expanded="false">
+          <span class="shop-icon" aria-hidden="true"></span>
+        </button>
+        <button id="menu" class="menu-key" title="牧场菜单" aria-label="牧场菜单" aria-expanded="false">···</button>
+      </div>
+    </footer>
+    <div class="settings" id="settings" hidden>
+      <button id="sound" title="关闭声音" aria-pressed="false">关闭声音</button>
+      <button id="pet-drops" aria-pressed="true">抚摸掉币 · 开</button>
+      <button id="confirm-release" aria-pressed="true">放弃幼崽时确认 · 开</button>
+      <button id="help">操作指南</button>
+      <button id="hide" class="desktop-only">收起到托盘</button>
+      <button id="quit" class="desktop-only">保存并退出</button>
+    </div>
+    <section id="guide" class="guide paper" aria-labelledby="guide-title" hidden>
+      <button id="close-help" class="close" aria-label="关闭指南">×</button>
+      <h2 id="guide-title">操作指南</h2>
+      <p>点工作台上的兔印买幼崽。<br>点成年动物取出存币，移到金币上收取。<br>点食盆喂养，按住地上的粪便清扫。</p>
+    </section>
+  </main>
+</body>
+</html>
